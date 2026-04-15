@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Profile - 1TERA{% endblock %}
+
+{% block content %}
+<div class="page active" id="edit-profile-page">
+    <div class="page-header">
+        <a href="{{ url_for('profile') }}" class="back-btn"><i class="fas fa-arrow-left"></i></a>
+        <h2>Edit Profile</h2>
+    </div>
+
+    <div class="card">
+        <form method="POST" action="{{ url_for('edit_profile') }}" class="edit-profile-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <div class="form-group">
+                <label for="fname">First Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="fname" name="fname" value="{{ user.fname }}" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="lname">Last Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="lname" name="lname" value="{{ user.lname }}" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone_num">Phone Number</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-phone"></i>
+                    <input type="tel" id="phone_num" name="phone_num" value="{{ user.phone_num }}" required
+                        pattern="[0-9]{11}" placeholder="09xxxxxxxxx">
+                </div>
+            </div>
+
+
+
+            <div class="form-group">
+                <label for="birthday">Birthday</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-calendar"></i>
+                    <input type="date" id="birthday" name="birthday" value="{{ user.birthday }}" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-top: 20px;
+    }
+
+    .back-btn {
+        margin-right: 15px;
+        color: var(--text-color);
+        font-size: 1.2rem;
+        text-decoration: none;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+    }
+
+    .form-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 500;
+        color: var(--text-light);
+    }
+
+    .input-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    .input-wrapper i {
+        position: absolute;
+        left: 15px;
+        color: var(--primary-color);
+    }
+
+    .input-wrapper input {
+        width: 100%;
+        padding: 12px 15px 12px 45px;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .input-wrapper input:focus {
+        border-color: var(--primary-color);
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+    }
+
+    .btn-block {
+        width: 100%;
+        margin-top: 10px;
+    }
+</style>
+{% endblock %}

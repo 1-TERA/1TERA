@@ -1,0 +1,32 @@
+services:
+  onetera:
+    build: ./project
+    container_name: onetera
+    volumes:
+      - onetera_uploads:/app/static/uploads
+    env_file:
+      - ./project/.env
+    networks:
+      - onetera-network
+      - main-network
+      - database-network
+
+  redis:
+    image: redis:alpine
+    container_name: onetera_redis
+    networks:
+      - onetera-network
+
+volumes:
+  onetera_uploads:
+
+networks:
+  onetera-network:
+    name: onetera-network
+    driver: bridge
+  main-network:
+    name: main-network
+    external: true
+  database-network:
+    name: database-network
+    external: true
